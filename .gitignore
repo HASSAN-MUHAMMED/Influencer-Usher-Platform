@@ -1,0 +1,17 @@
+# Node
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store
+
+# Env
+.env
+app/**/.env
+
+# Data
+app/api/data
+
+# OS
+.DS_Store
+Thumbs.db

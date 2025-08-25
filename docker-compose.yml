@@ -1,0 +1,38 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  api:
+    build: ./app/api
+    restart: unless-stopped
+    env_file:
+      - ./app/api/.env
+    environment:
+      DATABASE_URL: postgresql://app:app@db:5432/app
+      NODE_ENV: production
+      PORT: 4000
+      JWT_SECRET: devsecretchangeme
+    depends_on:
+      - db
+    ports:
+      - "4000:4000"
+  web:
+    build: ./app/web
+    restart: unless-stopped
+    env_file:
+      - ./app/web/.env
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+volumes:
+  db-data:
